@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歷史溫習小遊戲：晚清戰役</title>
+    <style>
+        /* 戰爭 Online Game 風格 CSS */
+        :root {
+            --main-color: #0f0;
+            --bg-color: #051005;
+            --alert-color: #f00;
+            --ui-bg: rgba(0, 20, 0, 0.8);
+        }
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            background-color: var(--bg-color);
+            color: var(--main-color);
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+        /* 掃描線特效 */
+        body::after {
+            content: ""; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: repeating-linear-gradient(0deg, rgba(0,255,0,0.03), rgba(0,255,0,0.03) 1px, transparent 1px, transparent 2px);
+            pointer-events: none; z-index: 999;
+        }
+        #game-container {
+            max-width: 800px; margin: 0 auto; height: 100%; position: relative;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .screen {
+            display: none; padding: 20px; border: 2px solid var(--main-color);
+            box-shadow: 0 0 15px var(--main-color); background: var(--ui-bg);
+            border-radius: 5px; margin: 20px;
+        }
+        .active { display: block; }
+        
+        h1, h2 { text-align: center; text-transform: uppercase; text-shadow: 0 0 5px var(--main-color); }
+        .hud { display: flex; justify-content: space-between; border-bottom: 1px solid var(--main-color); padding-bottom: 10px; margin-bottom: 20px;}
+        
+        /* 輸入框與按鈕 */
+        input[type="text"] {
+            width: 80%; padding: 10px; background: transparent; border: 1px solid var(--main-color);
+            color: var(--main-color); font-size: 1.2em; font-family: inherit; margin-bottom: 20px;
+        }
+        button {
+            background: transparent; color: var(--main-color); border: 1px solid var(--main-color);
+            padding: 10px 20px; font-size: 1.1em; cursor: pointer; text-transform: uppercase;
+            font-family: inherit; transition: all 0.3s ease; width: 100%; margin-bottom: 10px;
+        }
+        button:hover { background: var(--main-color); color: var(--bg-color); box-shadow: 0 0 10px var(--main-color); }
+        
+        /* 火力條 (計時器) */
+        #timer-bar-container { width: 100%; height: 20px; border: 1px solid var(--main-color); margin-bottom: 20px; }
+        #timer-bar { height: 100%; background-color: var(--main-color); width: 100%; transition: width 1s linear; }
+        .danger { background-color: var(--alert-color) !important; box-shadow: 0 0 10px var(--alert-color); }
+        
+        /* 戰報與結果 */
+        #explanation-text { line-height: 1.6; font-size: 1.1em; margin: 20px 0; }
+        .correct-text { color: #0f0; text-shadow: 0 0 5px #0f0; font-weight: bold;}
+        .wrong-text { color: #f00; text-shadow: 0 0 5px #f00;
